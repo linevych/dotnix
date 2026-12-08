@@ -1,4 +1,9 @@
-{ pkgs, pkgsUnstable, ... }:
+{
+  lib,
+  pkgs,
+  pkgsUnstable,
+  ...
+}:
 
 {
   home.username = "anton";
@@ -30,7 +35,7 @@
     pkgs.inkscape
     pkgs.gimp
     pkgs.obs-studio
-    pkgs.libreoffice-fresh
+    pkgs.libreoffice
     pkgs.vlc
 
     pkgs.mupdf
@@ -51,16 +56,17 @@
     pkgs.gcc
     pkgs.uv
     pkgs.python313
-    pkgs.jetbrains.pycharm
-    pkgs.jetbrains.goland
-    pkgs.jetbrains.webstorm
+    pkgs.pycharm
+    pkgs.goland
+    pkgs.webstorm
     pkgs.obsidian
     pkgs.postgresql
     pkgs.postgresql.pg_config
     pkgs.libpq
 
     # Yaml-engineering. Move into it's own flake probably
-    pkgs.kubectl
+    # Prefer standalone kubectl over the wrapper also provided by minikube.
+    (lib.hiPrio pkgs.kubectl)
     pkgs.minikube
     pkgs.kind
     pkgs.kubernetes-helm
@@ -106,6 +112,7 @@
     };
   };
   home.pointerCursor = {
+    enable = true;
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
     size = 24;

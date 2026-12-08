@@ -6,6 +6,7 @@
       confirm_os_window_close = 0;
       enable_audio_bell = false;
       background_opacity = "1.0";
+      remember_window_size = false;
     };
   };
 }
